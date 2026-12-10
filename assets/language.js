@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const key = 'cs329z-book-language';
+  const defaultLanguage = 'zh-Hans';
   const options = [['both', 'Bilingual / 双语'], ['en', 'English'], ['zh-Hans', '中文']];
   const valid = value => options.some(([language]) => language === value);
   const get = name => { try { return localStorage.getItem(name); } catch { return null; } };
@@ -14,7 +15,7 @@
   const offlineLanguage = location.protocol === 'file:' ? new URLSearchParams(location.search).get('lang') : null;
   const stored = get(key);
   const legacy = get('cs329z-index-language');
-  let current = valid(offlineLanguage) ? offlineLanguage : valid(stored) ? stored : valid(legacy) ? legacy : 'both';
+  let current = valid(offlineLanguage) ? offlineLanguage : valid(stored) ? stored : valid(legacy) ? legacy : defaultLanguage;
 
   function translated(en, zh) {
     return current === 'en' ? en : current === 'zh-Hans' ? zh : `${en} / ${zh}`;
@@ -46,6 +47,17 @@
     });
     document.querySelectorAll('.transcript-column').forEach(column => {
       column.hidden = current !== 'both' && column.lang !== current;
+    });
+    document.querySelectorAll('.slide-card').forEach(card => {
+      const heading = card.querySelector('.slide-heading h2');
+      if (!heading) return;
+      if (current === 'en') {
+        card.removeAttribute('aria-labelledby');
+        card.setAttribute('aria-label', card.classList.contains('text-card') ? 'Lecture transcript' : `Slide ${card.dataset.page}`);
+      } else {
+        card.removeAttribute('aria-label');
+        card.setAttribute('aria-labelledby', heading.id);
+      }
     });
     const backToTop = document.querySelector('.back-to-top');
     if (backToTop) {
@@ -101,7 +113,7 @@
   save(current);
   apply();
   window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) set(valid(event.newValue) ? event.newValue : 'both', false);
+    if (event.key === key || event.key === null) set(valid(event.newValue) ? event.newValue : defaultLanguage, false);
   });
   function sync() {
     const value = get(key);

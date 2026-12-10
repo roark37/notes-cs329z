@@ -90,6 +90,7 @@
   controls.dataset.editorUi = '';
   const language = window.BookLanguage.createSelector();
   language.classList.add('transcript-language');
+  const textSize = window.BookTextSize.createSelector();
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'small-button';
@@ -103,7 +104,7 @@
   restore.type = 'button';
   restore.className = 'small-button';
   restore.hidden = true;
-  controls.append(language, toggle, restore, status);
+  controls.append(language, textSize, toggle, restore, status);
   if (!fields.length) toggle.hidden = true;
   const deleted = fields.filter(field => field.deleted && !field.merged);
   toolbar.append(controls);

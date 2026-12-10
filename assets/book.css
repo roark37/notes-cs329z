@@ -7,7 +7,7 @@
   --accent:#8c1515;
   --tint:#f6eaea;
   --rail:280px;
-  --text-size:18px;
+  --text-size:16px;
   color-scheme:light;
 }
 * {
@@ -559,7 +559,7 @@ figcaption {
 }
 @media(max-width:800px) {
   :root {
-    --text-size:17px;
+    --text-size:14px;
   }
   .rail {
     display:none;
@@ -613,7 +613,7 @@ figcaption {
     padding:22px 22px 20px;
   }
   .slide-heading h2 {
-    font-size:23px;
+    font-size:18px;
   }
   .slide-heading .eyebrow {
     font-size:9px;
@@ -1054,7 +1054,7 @@ body[data-transcript-language="zh-Hans"] .transcript-column::before {
   color:inherit;
   font-size:inherit;
 }
-.book-language { min-height:36px; }
+.book-language, .text-size-select { min-height:36px; }
 .index-language {
   flex-shrink:0;
   margin-left:auto;
@@ -1128,3 +1128,23 @@ body[data-book-language="both"] .proofread-status > [data-i18n-en] > [lang] { fo
 @media (max-width:540px) {
   body[data-book-language="both"] .lecture-number > [data-i18n-en] > [lang] { font-size:15px; }
 }
+
+/* Index reading text follows the same screen setting; print styles stay unchanged. */
+@media screen {
+  .book-home .hero .lede, .lecture-entry p { font-size:var(--text-size); }
+}
+.book-settings {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-left:auto;
+}
+@media (max-width:540px) {
+  .book-masthead { flex-wrap:wrap; }
+}
+@media print {
+  .book-settings, .text-size-select { display:none!important; }
+}
+
+/* Chinese slide headings belong to Chinese/bilingual reading modes only. */
+body[data-transcript-language="en"] .slide-heading { display:none; }
