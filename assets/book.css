@@ -1054,13 +1054,22 @@ body[data-transcript-language="zh-Hans"] .transcript-column::before {
   color:inherit;
   font-size:inherit;
 }
+.book-language { min-height:36px; }
 .index-language {
   flex-shrink:0;
-  min-height:44px;
-  min-width:78px;
   margin-left:auto;
-  font-size:13px;
 }
+body[data-book-language="both"] .book-title-subject { white-space:normal; }
+body[data-book-language="both"] .book-title-subject [data-i18n-en] {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:0;
+}
+body[data-book-language="both"] .book-title-subject [lang] {
+  font-size:clamp(22px,5vw,60px);
+}
+body[data-book-language="both"] .proofread-status:lang(en) { white-space:normal; }
 .lecture-entry > a, .lecture-entry > div {
   display:grid;
   grid-template-columns:104px minmax(0,1fr);
@@ -1106,4 +1115,16 @@ body[data-transcript-language="zh-Hans"] .transcript-column::before {
 }
 @media print {
   .index-language { display:none; }
+}
+
+body[data-book-language="both"] .lecture-number > [data-i18n-en],
+body[data-book-language="both"] .proofread-status > [data-i18n-en] {
+  display:flex;
+  flex-direction:column;
+  font-size:0;
+}
+body[data-book-language="both"] .lecture-number > [data-i18n-en] > [lang] { font-size:17px; }
+body[data-book-language="both"] .proofread-status > [data-i18n-en] > [lang] { font-size:11px; }
+@media (max-width:540px) {
+  body[data-book-language="both"] .lecture-number > [data-i18n-en] > [lang] { font-size:15px; }
 }

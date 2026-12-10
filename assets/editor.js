@@ -88,31 +88,8 @@
   const controls = document.createElement('div');
   controls.className = 'editor-controls';
   controls.dataset.editorUi = '';
-  const language = document.createElement('select');
-  language.className = 'small-button transcript-language';
-  language.setAttribute('aria-label', 'Transcript language');
-  [['both', 'Bilingual / 双语'], ['en', 'English'], ['zh-Hans', '中文']].forEach(([value, label]) => {
-    const option = document.createElement('option');
-    option.value = value;
-    option.textContent = label;
-    language.append(option);
-  });
-  function showLanguage() {
-    document.body.dataset.transcriptLanguage = language.value;
-    const backToTop = document.querySelector('.back-to-top');
-    if (backToTop) {
-      const english = language.value === 'en';
-      const label = english ? 'Back to top' : '回到开头位置';
-      backToTop.textContent = `↑ ${label}`;
-      backToTop.lang = english ? 'en' : 'zh-Hans';
-      backToTop.setAttribute('aria-label', label);
-    }
-    document.querySelectorAll('.transcript-column').forEach(column => {
-      column.hidden = language.value !== 'both' && column.lang !== language.value;
-    });
-  }
-  language.addEventListener('change', showLanguage);
-  showLanguage();
+  const language = window.BookLanguage.createSelector();
+  language.classList.add('transcript-language');
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'small-button';
@@ -290,8 +267,7 @@
     save(field);
     refresh();
     if (field.element.closest('.transcript-column').hidden) {
-      language.value = field.element.closest('.transcript-column').lang;
-      showLanguage();
+      window.BookLanguage.set(field.element.closest('.transcript-column').lang);
     }
     field.element.focus();
   });
