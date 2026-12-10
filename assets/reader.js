@@ -11,7 +11,9 @@
     get(key) { try { return localStorage.getItem(key); } catch { return null; } },
     set(key, value) { try { localStorage.setItem(key, value); } catch { /* optional */ } },
   };
-  const namespace = `cs329z:${location.pathname.slice(0, location.pathname.lastIndexOf('/') + 1)}`;
+  // Retain reading positions saved before lecture pages moved into notes/.
+  const bookDirectory = location.pathname.replace(/(?:notes\/)?lecture\d{2}-notes\.html$/, '');
+  const namespace = `cs329z:${bookDirectory}`;
   const positionKey = `${namespace}:lecture-${document.body.dataset.lecture}:position`;
   const rail = document.getElementById('contents');
   const scrim = document.getElementById('scrim');

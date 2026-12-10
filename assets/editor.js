@@ -3,7 +3,9 @@
   'use strict';
   const toolbar = document.querySelector('.toolbar');
   if (!toolbar) return;
-  const key = `cs329z:transcript-edits:v1:${location.pathname}`;
+  // Keep the original storage identity when pages move into notes/.
+  const storagePath = location.pathname.replace(/\/notes\/(?=lecture\d{2}-notes\.html$)/, '/');
+  const key = `cs329z:transcript-edits:v1:${storagePath}`;
   const fields = [];
   const hasPairs = Boolean(document.querySelector('.transcript-pair'));
   document.querySelectorAll('.slide-card').forEach(card => {
