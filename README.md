@@ -1,1 +1,1 @@
-# Notes for Stanfor CS329z
+# Notes for Stanford CS329z: Engineering AI Agents (2026 fall)
